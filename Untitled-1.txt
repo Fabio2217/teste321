@@ -1,0 +1,47 @@
+Prompt: Site de Acompanhamento de Desenvolvimento Pessoal
+
+Contexto do projeto:
+Crie um site (front-end + back-end) para acompanhamento diário de desenvolvimento pessoal, dividido em três áreas: Físico, Programação e Inglês. O usuário registra o que treinou/estudou em cada área todo dia, e o sistema calcula e exibe barras de progresso automáticas para cada área e um progresso geral.
+
+Requisitos funcionais
+Registro diário
+Formulário para adicionar uma entrada do dia em cada uma das 3 categorias (Físico, Programação, Inglês).
+Campos: data, categoria, descrição do que foi feito, duração (minutos/horas) e opcionalmente uma meta associada (ex: "treinar 5x na semana", "estudar 1h de inglês por dia").
+Permitir editar ou excluir registros.
+Metas e progresso
+Cada categoria deve ter metas configuráveis (diária, semanal ou mensal — o usuário escolhe).
+Calcular progresso em % com base nas metas (ex: dias cumpridos / dias da meta, ou horas feitas / horas da meta).
+Exibir uma barra de progresso para cada categoria e uma barra de progresso geral (média das três).
+Histórico e visualização
+Calendário ou lista com o histórico de registros por dia.
+Gráfico simples de evolução (ex: linha ou barras) mostrando frequência/consistência ao longo do tempo.
+Indicador de streak (dias seguidos sem falhar) por categoria.
+Dashboard principal
+Visão geral com as 3 barras de progresso, streaks atuais, e resumo do dia/semana.
+Requisitos técnicos
+
+Front-end:
+
+Interface limpa, responsiva (mobile e desktop).
+Sugestão de stack: React (ou HTML/CSS/JS puro se for projeto simples).
+Componentes: formulário de registro, barras de progresso animadas, calendário/histórico, gráficos (ex: Chart.js ou Recharts).
+
+Back-end:
+
+API REST para CRUD dos registros e das metas.
+Sugestão de stack: Node.js + Express (ou Python + FastAPI/Flask).
+Banco de dados: PostgreSQL, SQLite ou MongoDB (definir conforme escala do projeto).
+Autenticação simples (login único, já que é uso pessoal) — pode ser opcional no início.
+Endpoints principais:
+POST /entries — criar registro
+GET /entries — listar registros (com filtro por categoria/data)
+PUT /entries/:id — editar registro
+DELETE /entries/:id — excluir registro
+GET /progress — retornar progresso calculado por categoria
+POST /goals / GET /goals — gerenciar metas
+Entregáveis esperados
+Estrutura de pastas do projeto (front-end e back-end separados).
+Modelo de banco de dados (schema).
+Componentes de front-end funcionais e estilizados.
+API funcional com os endpoints acima.
+Instruções de como rodar o projeto localmente.

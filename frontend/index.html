@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evolução — Acompanhamento Pessoal</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="./js/api.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>📈 Evolução</h1>
+    <p class="subtitle">Físico · Programação · Inglês</p>
+  </header>
+
+  <main class="container">
+    <!-- DASHBOARD -->
+    <section class="card overall">
+      <div class="overall-head">
+        <h2>Progresso geral</h2>
+        <span id="overall-pct" class="overall-pct">0%</span>
+      </div>
+      <div class="progress-track big">
+        <div id="overall-bar" class="progress-fill" style="width:0%"></div>
+      </div>
+    </section>
+
+    <section class="grid-3" id="cards-categorias">
+      <!-- cards de categoria injetados por JS -->
+    </section>
+
+    <!-- REGISTRO DIÁRIO -->
+    <section class="card">
+      <h2>Novo registro</h2>
+      <form id="form-entry" class="form">
+        <div class="row">
+          <label>Data
+            <input type="date" name="date" required />
+          </label>
+          <label>Categoria
+            <select name="category" required>
+              <option value="fisico">Físico</option>
+              <option value="programacao">Programação</option>
+              <option value="ingles">Inglês</option>
+            </select>
+          </label>
+          <label>Duração (min)
+            <input type="number" name="duration" min="0" step="1" value="30" required />
+          </label>
+        </div>
+        <label>Descrição
+          <input type="text" name="description" placeholder="O que você fez?" />
+        </label>
+        <label>Meta associada (opcional)
+          <select name="goal_id">
+            <option value="">— nenhuma —</option>
+          </select>
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn primary" id="entry-submit">Adicionar</button>
+          <button type="button" class="btn ghost" id="entry-cancel" hidden>Cancelar edição</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- METAS -->
+    <section class="card">
+      <h2>Metas</h2>
+      <form id="form-goal" class="form">
+        <div class="row">
+          <label>Categoria
+            <select name="category" required>
+              <option value="fisico">Físico</option>
+              <option value="programacao">Programação</option>
+              <option value="ingles">Inglês</option>
+            </select>
+          </label>
+          <label>Período
+            <select name="period" required>
+              <option value="daily">Diária</option>
+              <option value="weekly" selected>Semanal</option>
+              <option value="monthly">Mensal</option>
+            </select>
+          </label>
+          <label>Medir por
+            <select name="metric" required>
+              <option value="days">Dias cumpridos</option>
+              <option value="hours">Horas realizadas</option>
+            </select>
+          </label>
+          <label>Alvo
+            <input type="number" name="target" min="0.5" step="0.5" value="5" required />
+          </label>
+        </div>
+        <label>Rótulo (opcional)
+          <input type="text" name="label" placeholder="Ex.: treinar 5x na semana" />
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Salvar meta</button>
+        </div>
+      </form>
+      <ul id="lista-metas" class="goal-list"></ul>
+    </section>
+
+    <!-- GRÁFICO -->
+    <section class="card">
+      <div class="chart-head">
+        <h2>Evolução (últimos 14 dias)</h2>
+        <div class="chart-toggle">
+          <button class="btn tiny active" data-range="14">14d</button>
+          <button class="btn tiny" data-range="30">30d</button>
+        </div>
+      </div>
+      <canvas id="chart-evolucao" height="120"></canvas>
+    </section>
+
+    <!-- HISTÓRICO -->
+    <section class="card">
+      <div class="hist-head">
+        <h2>Histórico</h2>
+        <select id="filtro-categoria">
+          <option value="">Todas as categorias</option>
+          <option value="fisico">Físico</option>
+          <option value="programacao">Programação</option>
+          <option value="ingles">Inglês</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table class="hist-table">
+          <thead>
+            <tr>
+              <th>Data</th><th>Categoria</th><th>Descrição</th><th>Duração</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="hist-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+</body>
+</html>

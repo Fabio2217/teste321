@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema — Evolução</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script src="/js/api.js" defer></script>
+  <script src="/js/tema.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <!-- CABEÇALHO DO TEMA -->
+    <header class="card tema-header" id="tema-header">
+      <div class="tema-head-top">
+        <a href="/" class="btn ghost back-link">← Dashboard</a>
+        <h1 id="tema-nome"><span id="tema-icone"></span> <span id="tema-titulo">Tema</span></h1>
+      </div>
+      <div class="overall-head">
+        <span class="tema-sub">Progresso geral do tema</span>
+        <span id="tema-pct" class="overall-pct">0%</span>
+      </div>
+      <div class="progress-track big">
+        <div id="tema-bar" class="progress-fill" style="width:0%"></div>
+      </div>
+      <div class="tema-badges" id="tema-badges"></div>
+    </header>
+
+    <!-- CRONOGRAMA SEMANAL -->
+    <section class="card">
+      <h2>🗓️ Cronograma semanal</h2>
+      <form id="form-cronograma" class="form">
+        <div class="row">
+          <label>Dia
+            <select name="weekday" required>
+              <option value="0">Segunda</option>
+              <option value="1">Terça</option>
+              <option value="2">Quarta</option>
+              <option value="3">Quinta</option>
+              <option value="4">Sexta</option>
+              <option value="5">Sábado</option>
+              <option value="6">Domingo</option>
+            </select>
+          </label>
+          <label>Horário
+            <input type="time" name="time" />
+          </label>
+          <label>Atividade
+            <input type="text" name="activity" placeholder="O que fazer?" required />
+          </label>
+        </div>
+        <label class="checkbox-inline">
+          <input type="checkbox" name="recurring" checked /> Repetir toda semana
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Adicionar ao cronograma</button>
+        </div>
+      </form>
+      <div class="week-grid" id="week-grid"></div>
+    </section>
+
+    <!-- MATÉRIAS / CONTEÚDOS -->
+    <section class="card">
+      <h2>📚 Matérias e conteúdos</h2>
+      <form id="form-materia" class="form">
+        <div class="row">
+          <label>Nova matéria
+            <input type="text" name="name" placeholder="Ex.: React, Musculação, Gramática" required />
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Adicionar matéria</button>
+        </div>
+      </form>
+      <div id="lista-materias" class="materias-list"></div>
+    </section>
+
+    <!-- METAS / OBJETIVOS -->
+    <section class="card">
+      <h2>🎯 Metas do tema</h2>
+      <form id="form-meta" class="form">
+        <label>Descrição da meta
+          <input type="text" name="description" placeholder="Ex.: correr 5km sem parar" required />
+        </label>
+        <div class="row">
+          <label>Prazo
+            <select name="horizon" required>
+              <option value="curto">Curto prazo</option>
+              <option value="medio">Médio prazo</option>
+              <option value="longo">Longo prazo</option>
+            </select>
+          </label>
+          <label>Data limite (opcional)
+            <input type="date" name="deadline" />
+          </label>
+          <label>Métrica
+            <input type="text" name="metric" placeholder="Ex.: nível B2, curso X" />
+          </label>
+        </div>
+        <label>Vincular a uma matéria (opcional)
+          <select name="materia_id">
+            <option value="">— nenhuma —</option>
+          </select>
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Adicionar meta</button>
+        </div>
+      </form>
+      <div id="lista-metas-tema" class="metas-list"></div>
+    </section>
+
+    <!-- HISTÓRICO DO TEMA -->
+    <section class="card">
+      <h2>🕑 Histórico do tema</h2>
+      <div class="table-wrap">
+        <table class="hist-table">
+          <thead>
+            <tr><th>Data</th><th>Descrição</th><th>Duração</th></tr>
+          </thead>
+          <tbody id="tema-hist-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+</body>
+</html>
